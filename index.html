@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fit Bagel — Growth Audit · April 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #f9fafb;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --green: #16a34a;
+    --green-bg: #f0fdf4;
+    --green-border: #bbf7d0;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --amber-border: #fde68a;
+    --accent: #6366f1;
+    --accent-bg: #eef2ff;
+    --accent-border: #c7d2fe;
+    --text: #111827;
+    --text-2: #374151;
+    --text-3: #6b7280;
+    --text-4: #9ca3af;
+    --border: #e5e7eb;
+    --border-2: #f3f4f6;
+    --nav-h: 60px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+  }
+  .nav-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 2px;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-brand {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    margin-right: 20px;
+    flex-shrink: 0;
+  }
+  .nav-brand span { color: var(--text-3); font-weight: 400; }
+  nav a {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-3);
+    padding: 6px 11px;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: color 0.15s, background 0.15s;
+    flex-shrink: 0;
+  }
+  nav a:hover { color: var(--text); background: var(--bg-alt); }
+  nav a.active { color: var(--accent); background: var(--accent-bg); }
+
+  /* HERO */
+  .hero {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 64px 24px 52px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-4);
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 3.8vw, 42px);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 18px;
+    max-width: 700px;
+  }
+  .hero p {
+    font-size: 16px;
+    color: var(--text-2);
+    max-width: 600px;
+    line-height: 1.75;
+    margin-bottom: 36px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+  }
+  .hero-stat-num {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+  .hero-stat-num.red { color: var(--red); }
+  .hero-stat-num.green { color: var(--green); }
+  .hero-stat-num.amber { color: var(--amber); }
+  .hero-stat-num.accent { color: var(--accent); }
+  .hero-stat-label { font-size: 12px; color: var(--text-4); }
+
+  /* SECTIONS */
+  section {
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: var(--nav-h);
+  }
+  section:nth-child(even) { background: var(--bg-alt); }
+  .section-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 56px 24px;
+  }
+  .ch-num {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-4);
+    margin-bottom: 10px;
+  }
+  .ch-num span { color: var(--accent); }
+  .section-inner h2 {
+    font-size: clamp(21px, 2.8vw, 30px);
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--text);
+    margin-bottom: 10px;
+    max-width: 720px;
+  }
+  .section-inner h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    margin-top: 28px;
+  }
+  .implication {
+    font-size: 15px;
+    color: var(--text-2);
+    max-width: 660px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  /* STAT CARDS */
+  .stats-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    align-items: flex-start;
+  }
+  .stat-card {
+    flex: 1;
+    min-width: 128px;
+    max-width: 190px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 17px;
+  }
+  .stat-card.red { background: var(--red-bg); border-color: var(--red-border); }
+  .stat-card.green { background: var(--green-bg); border-color: var(--green-border); }
+  .stat-card.amber { background: var(--amber-bg); border-color: var(--amber-border); }
+  .stat-card.accent { background: var(--accent-bg); border-color: var(--accent-border); }
+  .stat-num {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 5px;
+    color: var(--text);
+  }
+  .stat-card.red .stat-num { color: var(--red); }
+  .stat-card.green .stat-num { color: var(--green); }
+  .stat-card.amber .stat-num { color: var(--amber); }
+  .stat-card.accent .stat-num { color: var(--accent); }
+  .stat-label { font-size: 12px; color: var(--text-3); margin-bottom: 3px; }
+  .stat-bench { font-size: 11px; color: var(--text-4); }
+
+  /* CHART */
+  .chart-area {
+    flex: 2;
+    min-width: 260px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+  }
+  .chart-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-4);
+    margin-bottom: 14px;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+  }
+  .bar-name { font-size: 12px; color: var(--text-2); min-width: 140px; flex-shrink: 0; }
+  .bar-track {
+    flex: 1;
+    background: var(--border-2);
+    border-radius: 4px;
+    height: 9px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 9px;
+    border-radius: 4px;
+    background: var(--accent);
+  }
+  .bar-fill.red { background: var(--red); }
+  .bar-fill.green { background: var(--green); }
+  .bar-fill.amber { background: var(--amber); }
+  .bar-fill.gray { background: var(--border); }
+  .bar-val { font-size: 12px; font-weight: 700; color: var(--text-2); min-width: 52px; text-align: right; flex-shrink: 0; }
+  .bar-val.red { color: var(--red); }
+  .bar-val.green { color: var(--green); }
+  .bar-val.amber { color: var(--amber); }
+  .chart-note {
+    margin-top: 14px;
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 12px;
+    color: #92400e;
+    line-height: 1.55;
+  }
+
+  /* EXPAND */
+  details.expand {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    background: var(--bg);
+  }
+  details.expand summary {
+    padding: 13px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    user-select: none;
+  }
+  details.expand summary::-webkit-details-marker { display: none; }
+  details.expand summary::before { content: '▸'; font-size: 11px; transition: transform 0.2s; display: inline-block; }
+  details.expand[open] summary::before { transform: rotate(90deg); }
+  details.expand summary:hover { background: var(--accent-bg); }
+  .expand-body { padding: 4px 18px 20px; border-top: 1px solid var(--border-2); }
+
+  /* WHAT WED DO */
+  .what-wed-do {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin-top: 20px;
+  }
+  .wwd-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .what-wed-do p { font-size: 13px; color: var(--text-2); line-height: 1.65; margin-top: 6px; }
+  .what-wed-do p:first-of-type { margin-top: 0; }
+  .what-wed-do strong { color: var(--text); }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  th {
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-4);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-alt);
+  }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--border-2); color: var(--text-2); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .tag { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+  .tag.red { background: var(--red-bg); color: var(--red); }
+  .tag.green { background: var(--green-bg); color: var(--green); }
+  .tag.amber { background: var(--amber-bg); color: var(--amber); }
+  .tag.gray { background: var(--bg-alt); color: var(--text-3); }
+  .tag.accent { background: var(--accent-bg); color: var(--accent); }
+
+  /* CAMPAIGN CARDS */
+  .campaign-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .campaign-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .campaign-card.highlight { background: var(--red-bg); border-color: var(--red-border); }
+  .campaign-card.good { background: var(--green-bg); border-color: var(--green-border); }
+  .campaign-name { font-size: 12px; font-weight: 600; color: var(--text); flex: 2; font-family: "SF Mono", "Fira Code", monospace; word-break: break-word; }
+  .campaign-card.highlight .campaign-name { color: var(--red); }
+  .campaign-card.good .campaign-name { color: var(--green); }
+  .campaign-meta { display: flex; gap: 16px; flex-shrink: 0; }
+  .campaign-stat { text-align: right; }
+  .campaign-stat-val { font-size: 13px; font-weight: 700; color: var(--text); }
+  .campaign-stat-val.red { color: var(--red); }
+  .campaign-stat-val.green { color: var(--green); }
+  .campaign-stat-val.amber { color: var(--amber); }
+  .campaign-stat-label { font-size: 10px; color: var(--text-4); }
+
+  /* ROADMAP */
+  .roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+  .roadmap-col { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .roadmap-header { padding: 14px 16px; border-bottom: 1px solid var(--border-2); }
+  .roadmap-phase { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-4); margin-bottom: 3px; }
+  .roadmap-theme { font-size: 15px; font-weight: 700; color: var(--text); }
+  .roadmap-timeline { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+  .roadmap-items { padding: 12px 16px; display: flex; flex-direction: column; gap: 9px; }
+  .roadmap-item { display: flex; gap: 10px; align-items: flex-start; }
+  .roadmap-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 7px; flex-shrink: 0; }
+  .roadmap-dot.red { background: var(--red); }
+  .roadmap-dot.green { background: var(--green); }
+  .roadmap-dot.amber { background: var(--amber); }
+  .roadmap-item-text { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+  .roadmap-footer { padding: 10px 16px 14px; border-top: 1px solid var(--border-2); }
+  .roadmap-condition { font-size: 11px; color: var(--text-3); line-height: 1.55; }
+  .roadmap-condition strong { color: var(--green); }
+  .roadmap-condition span.kill { color: var(--red); font-weight: 600; }
+
+  /* SEGMENT CARDS */
+  .segments { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .segment-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .segment-priority { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 6px; }
+  .segment-name { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+  .segment-desc { font-size: 13px; color: var(--text-2); line-height: 1.65; margin-bottom: 12px; }
+  .segment-hook { font-size: 12px; font-weight: 600; color: var(--text-3); border-top: 1px solid var(--border-2); padding-top: 10px; }
+  .segment-hook em { color: var(--text); font-style: normal; }
+
+  /* FLOW STATUS GRID */
+  .flow-grid { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 14px;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .flow-status { font-size: 13px; flex-shrink: 0; width: 20px; text-align: center; }
+  .flow-name { font-size: 13px; font-weight: 600; color: var(--text); flex: 1; }
+  .flow-rev { font-size: 12px; font-weight: 700; color: var(--text-2); flex-shrink: 0; }
+  .flow-note { font-size: 11px; color: var(--text-4); flex-shrink: 0; min-width: 140px; text-align: right; }
+  .flow-row.missing { background: var(--red-bg); border-color: var(--red-border); }
+  .flow-row.missing .flow-name { color: var(--red); }
+  .flow-row.warn { background: var(--amber-bg); border-color: var(--amber-border); }
+  .flow-row.warn .flow-name { color: var(--amber); }
+
+  /* CALLOUT */
+  .callout {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 13px;
+    color: #92400e;
+    line-height: 1.6;
+    margin-top: 14px;
+  }
+  .callout strong { color: #78350f; }
+  .callout.blue { background: var(--accent-bg); border-color: var(--accent-border); color: #3730a3; }
+  .callout.blue strong { color: #312e81; }
+  .callout.red { background: var(--red-bg); border-color: var(--red-border); color: #991b1b; }
+  .callout.red strong { color: #7f1d1d; }
+  .callout.green { background: var(--green-bg); border-color: var(--green-border); color: #14532d; }
+  .callout.green strong { color: #14532d; }
+
+  /* UTILS */
+  .divider { height: 1px; background: var(--border-2); margin: 16px 0; }
+  p.body { font-size: 13px; color: var(--text-2); line-height: 1.75; margin-top: 8px; }
+
+  /* COMP TABLE */
+  .comp-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+  .comp-table th { background: var(--bg-alt); padding: 9px 14px; text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-4); border-bottom: 1px solid var(--border); }
+  .comp-table td { padding: 11px 14px; border-bottom: 1px solid var(--border-2); color: var(--text-2); }
+  .comp-table tr.fitbagel td { background: var(--accent-bg); font-weight: 600; color: var(--text); }
+  .comp-table tr.fitbagel td:first-child { border-left: 3px solid var(--accent); }
+  .comp-win { color: var(--green); font-weight: 700; }
+  .comp-lose { color: var(--red); }
+  .comp-mid { color: var(--amber); }
+
+  /* PROOF HIERARCHY */
+  .proof-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .proof-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+  }
+  .proof-level { font-size: 11px; font-weight: 700; color: var(--text-4); min-width: 70px; padding-top: 1px; }
+  .proof-content { flex: 1; }
+  .proof-type { font-size: 13px; font-weight: 700; color: var(--text); }
+  .proof-desc { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+
+  /* FOOTER */
+  footer {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 36px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  footer p { font-size: 12px; color: var(--text-4); }
+  footer a { color: var(--text-3); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .stats-row { flex-direction: column; }
+    .stat-card { max-width: 100%; }
+    .chart-area { min-width: 100%; }
+    .bar-name { min-width: 90px; font-size: 11px; }
+    .roadmap { grid-template-columns: 1fr; }
+    .segments { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; }
+    .nav-brand { display: none; }
+    .campaign-meta { flex-wrap: wrap; gap: 8px; }
+    .flow-note { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">Fit Bagel <span>· April 2026</span></div>
+    <a href="#ch01" class="active">01 Window</a>
+    <a href="#ch02">02 Google Ads</a>
+    <a href="#ch03">03 The Store</a>
+    <a href="#ch04">04 Email</a>
+    <a href="#ch05">05 Strategy</a>
+    <a href="#ch06">06 The Plan</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Growth Audit · April 2026</div>
+  <h1>The category window is opening faster than your engine is built to turn.</h1>
+  <p>Protein bagel search volume is up 23.5% year-over-year. The category leader has a fragile hold built on ad spend, not product quality. And the position that wins — high protein plus real bagel taste — sits unclaimed. Your Google Ads account runs at 5.15x ROAS. It operates at 14.4% of available capacity. Here's what we found, what it means, and where we'd start.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num accent">5.15x</div>
+      <div class="hero-stat-label">Google Ads blended ROAS</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num red">14.4%</div>
+      <div class="hero-stat-label">Search impression share captured</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num green">+23.5%</div>
+      <div class="hero-stat-label">Category keyword growth YoY</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num amber">19.7%</div>
+      <div class="hero-stat-label">Repeat purchase rate</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ -->
+<!-- CH01 — THE WINDOW              -->
+<!-- ═══════════════════════════════ -->
+<section id="ch01">
+  <div class="section-inner">
+    <div class="ch-num"><span>01</span> — The Window</div>
+    <h2>The category is growing. The leader is fragile. The position that wins sits unclaimed.</h2>
+    <p class="implication">Category-specific search terms — "protein bagels," "high protein bread" — are up 23.5% year-over-year, even as the broader keto trend declines. The market is maturing from diet fad into permanent product category. And the brand that currently leads it, ROYO, holds its position on ad spend alone — not product quality or customer loyalty. The combination that would win this category, 26 grams of protein plus a bagel that actually tastes like one, exists in exactly one product. Yours.</p>
+
+    <div class="stats-row">
+      <div class="stat-card green">
+        <div class="stat-num">+23.5%</div>
+        <div class="stat-label">Category keyword growth YoY</div>
+        <div class="stat-bench">"protein bagel" / "high protein bread"</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-num">0%</div>
+        <div class="stat-label">Fit Bagel brand search share</div>
+        <div class="stat-bench">vs ROYO 48%, Hero 30%</div>
+      </div>
+      <div class="stat-card accent">
+        <div class="stat-num">0.07</div>
+        <div class="stat-label">Market Sophistication Index</div>
+        <div class="stat-bench">Buyers don't comparison shop</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-num">15:1</div>
+        <div class="stat-label">Problem-aware vs. solution-seeking</div>
+        <div class="stat-bench">Most buyers haven't found a brand yet</div>
+      </div>
+    </div>
+
+    <h3>The competitive set — and why the position is wide open</h3>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Brand</th>
+          <th>Brand Search Share</th>
+          <th>Protein / Serving</th>
+          <th>Taste Reputation</th>
+          <th>Fulfillment</th>
+          <th>Verdict</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ROYO</strong></td>
+          <td><span class="comp-win">48%</span></td>
+          <td class="comp-mid">~7–9g</td>
+          <td class="comp-lose">Worst reviews in category</td>
+          <td class="comp-lose">Chronic complaints</td>
+          <td><span class="tag amber">Fragile leader</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hero</strong></td>
+          <td class="comp-mid">30%</td>
+          <td class="comp-lose">6g</td>
+          <td><span class="comp-win">Taste benchmark</span></td>
+          <td>Stable</td>
+          <td><span class="tag gray">Taste, no protein</span></td>
+        </tr>
+        <tr>
+          <td><strong>Thomas' (Bimbo)</strong></td>
+          <td class="comp-mid">~15%</td>
+          <td class="comp-win">21g</td>
+          <td class="comp-mid">Acceptable</td>
+          <td>Retail-only</td>
+          <td><span class="tag gray">Protein, no community</span></td>
+        </tr>
+        <tr class="fitbagel">
+          <td><strong>Fit Bagel</strong></td>
+          <td class="comp-lose">0%</td>
+          <td><span class="comp-win">26g ↑</span></td>
+          <td><span class="comp-win">Full size, soft, tears like bread</span></td>
+          <td><span class="comp-win">3PL multi-warehouse</span></td>
+          <td><span class="tag accent">Unclaimed corner</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="expand" style="margin-top: 20px;">
+      <summary>Why the MSI of 0.07 is the most important number in this category</summary>
+      <div class="expand-body">
+        <p class="body">A Market Sophistication Index of 0.07 means buyers in this category do not comparison shop. They search for the category ("protein bagel") or for a specific brand they already know. The gap between problem awareness and solution seeking is 15:1 — the vast majority of potential buyers know they want more protein, but have not yet found a product they trust.</p>
+        <div class="divider"></div>
+        <p class="body">This creates a structural dynamic that favors early movers disproportionately. Because buyers aren't running side-by-side comparisons, the first brand a potential customer encounters that looks credible enough to try will likely win that customer. Not because they evaluated all options and picked the best — but because they never looked further.</p>
+        <div class="callout blue">
+          <strong>What this means for the first 90 days:</strong> The goal isn't to win a feature comparison most buyers will never run. The goal is to be the first brand in the awareness set of customers who are about to discover this category. A buyer who finds Fit Bagel before they find ROYO or Hero doesn't switch — they never start with the competitor. That's the window.
+        </div>
+      </div>
+    </details>
+
+    <div class="what-wed-do">
+      <div class="wwd-label">The strategic framing</div>
+      <p>Hero says "you can eat bread again." Fit Bagel says "you can eat bread again <strong>and hit 26g of protein doing it</strong>." That's additive, not substitutive. No competitor is at the intersection of protein leadership and sensory normalcy. Both Thomas' (protein without taste connection) and Hero (taste without protein density) create the opening. The brand that closes it first in the awareness race wins structurally.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ -->
+<!-- CH02 — GOOGLE ADS              -->
+<!-- ═══════════════════════════════ -->
+<section id="ch02">
+  <div class="section-inner">
+    <div class="ch-num"><span>02</span> — The Acquisition Engine</div>
+    <h2>5.15x ROAS is real capacity. You're running the engine at 14.4% of it.</h2>
+    <p class="implication">The Google Ads account ran $159,904 in spend over 12 months and returned $822,880 in revenue — a 5.15x blended ROAS across 6,411 purchases. That's a productive account. But the sole active campaign captures only 14.4% of eligible Search impression share, losing 77.4% of available auctions to Ad Rank — not budget. The engine works. It's throttled by fixable structural issues: a leaky product feed, a conflicting conversion signal, and a paused campaign that outperformed everything.</p>
+
+    <div class="stats-row">
+      <div class="stat-card accent">
+        <div class="stat-num">5.15x</div>
+        <div class="stat-label">Blended ROAS (12 months)</div>
+        <div class="stat-bench">$822,880 revenue / $159,904 spend</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-num">14.4%</div>
+        <div class="stat-label">Search IS captured (active campaign)</div>
+        <div class="stat-bench">77.4% lost to Ad Rank — not budget</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">$24.94</div>
+        <div class="stat-label">Customer acquisition cost</div>
+        <div class="stat-bench">$128 AOV · 6,411 purchases</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-num">7.58x</div>
+        <div class="stat-label">Best campaign ROAS (paused)</div>
+        <div class="stat-bench">Manual Shopping — budget-capped, off</div>
+      </div>
+    </div>
+
+    <details class="expand">
+      <summary>What the impression share data actually says</summary>
+      <div class="expand-body">
+        <p class="body">Search Impression Share tells you what fraction of eligible auctions your ads actually entered. Losing to Ad Rank means your assets, audiences, or bidding signals aren't competitive enough — not that you need more budget. Losing to budget means the campaign ran out of money. The distinction matters because the fix is different.</p>
+        <div class="divider"></div>
+        <div class="chart-area" style="max-width: 520px;">
+          <div class="chart-label">Bagels PMax (48 States) — Search IS breakdown</div>
+          <div class="bar-row">
+            <div class="bar-name" style="min-width:160px;">Captured</div>
+            <div class="bar-track"><div class="bar-fill green" style="width:14.4%;"></div></div>
+            <div class="bar-val green">14.4%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-name" style="min-width:160px;">Lost — Ad Rank</div>
+            <div class="bar-track"><div class="bar-fill red" style="width:77.4%;"></div></div>
+            <div class="bar-val red">77.4%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-name" style="min-width:160px;">Lost — Budget</div>
+            <div class="bar-track"><div class="bar-fill amber" style="width:8.2%;"></div></div>
+            <div class="bar-val amber">8.2%</div>
+          </div>
+          <div class="chart-note">5 in every 6 eligible auctions are being lost before the ad even appears — not because of budget, but because PMax's asset group quality or audience signals aren't strong enough to win the auction. This is fixable without increasing spend.</div>
+        </div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>The feed leak — PMax is buying Portillo's Italian Beef</summary>
+      <div class="expand-body">
+        <p class="body">Performance Max campaigns use the connected product feed to determine what to advertise and where to send traffic. With no category exclusions configured, PMax pulls from the entire Easy Lunches catalog — including products unrelated to Fit Bagel.</p>
+        <div class="divider"></div>
+        <div class="callout red">
+          <strong>Finding:</strong> Portillo's Italian Beef sandwich appeared among the top 10 landing pages by PMax spend — with $2,598 allocated and a 4.0% CVR. The campaign is actively sending Google Ads budget to a competitor's product page. Without category exclusions, PMax will optimize toward whatever converts fastest in the feed, regardless of whether it's the product you're trying to grow.
+        </div>
+        <div class="divider"></div>
+        <p class="body">The fix is straightforward: configure asset group exclusions in PMax to restrict which product categories are eligible. This reclaims the misdirected spend and forces PMax to compete on bagel-specific signals.</p>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>The conversion signal conflict — Smart Bidding is receiving two contradictory inputs</summary>
+      <div class="expand-body">
+        <p class="body">Google's Smart Bidding learns from your primary conversion actions to decide when and how much to bid. The account currently has two primary conversion actions registered simultaneously:</p>
+        <div class="divider"></div>
+        <table>
+          <thead><tr><th>Conversion Action</th><th>Status</th><th>Primary?</th><th>Problem</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Easy Lunches — GA4 (web) purchase</td>
+              <td><span class="tag green">Active</span></td>
+              <td>✓ Yes</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Purchase (legacy)</td>
+              <td><span class="tag red">Removed</span></td>
+              <td><strong style="color:var(--red);">✓ Yes — still primary</strong></td>
+              <td>Removed action with <code>primary_for_goal=true</code>. Smart Bidding reads both.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="divider"></div>
+        <p class="body">Additionally, no UTM tracking templates or final URL suffixes are configured on any campaign. Attribution for paid Google traffic relies entirely on auto-tagging — if that's misconfigured, GA4 would classify paid clicks as organic or direct traffic, making channel-level decisions unreliable.</p>
+        <div class="callout">
+          <strong>Combined effect:</strong> Smart Bidding is optimizing against a ghost signal alongside a real one. The active campaign's 6,411 conversions are real — but the bid strategy may be systematically miscalibrated based on partial or contradictory data. Retiring the legacy action and implementing UTM templates is a zero-cost fix with meaningful accuracy upside.
+        </div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>Campaign inventory — what's running, what's paused, and what the gap costs</summary>
+      <div class="expand-body">
+        <p class="body">The account ran 6 campaigns over 12 months. Only one is currently active. The highest-ROAS campaign in the entire account is paused — not because it performed poorly, but because it ran out of budget.</p>
+        <div class="divider"></div>
+        <div class="campaign-list">
+          <div class="campaign-card">
+            <div class="campaign-name">Bagels — PMax (48 States) <span style="color:var(--text-4); font-weight:400;">[ACTIVE]</span></div>
+            <div class="campaign-meta">
+              <div class="campaign-stat"><div class="campaign-stat-val">5.01x</div><div class="campaign-stat-label">ROAS</div></div>
+              <div class="campaign-stat"><div class="campaign-stat-val">$51.6K</div><div class="campaign-stat-label">spend</div></div>
+              <div class="campaign-stat"><div class="campaign-stat-val red">14.4%</div><div class="campaign-stat-label">Search IS</div></div>
+            </div>
+          </div>
+          <div class="campaign-card good">
+            <div class="campaign-name">Better Brands — Manual Shopping (Customer Lists) <span style="color:var(--text-4); font-weight:400;">[PAUSED — best performer]</span></div>
+            <div class="campaign-meta">
+              <div class="campaign-stat"><div class="campaign-stat-val green">7.58x</div><div class="campaign-stat-label">ROAS</div></div>
+              <div class="campaign-stat"><div class="campaign-stat-val">$4.9K</div><div class="campaign-stat-label">spend</div></div>
+              <div class="campaign-stat"><div class="campaign-stat-val amber">81.3%</div><div class="campaign-stat-label">IS budget-capped</div></div>
+            </div>
+          </div>
+          <div class="campaign-card highlight">
+            <div class="campaign-name">Brand Conquesting — PMax (40 States) <span style="color:var(--text-4); font-weight:400;">[PAUSED]</span></div>
+            <div class="campaign-meta">
+              <div class="campaign-stat"><div class="campaign-stat-val red">2.30x</div><div class="campaign-stat-label">ROAS</div></div>
+              <div class="campaign-stat"><div class="campaign-stat-val">$15.2K</div><div class="campaign-stat-label">spend</div></div>
+              <div class="campaign-stat"><div class="campaign-stat-val red">$48.92</div><div class="campaign-stat-label">CAC</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:12px;">The Manual Shopping campaign lost 81.3% of eligible IS to <em>budget constraints</em>, not Ad Rank — the complete opposite problem from the PMax campaigns. It was performing at 7.58x and couldn't serve every auction it could have won. It was then paused. Reactivating it with adequate budget is the single highest-confidence action in the account.</div>
+        <div class="callout" style="margin-top:8px;">Brand Conquesting spent $15,173 at 2.30x ROAS with a $48.92 CAC — 55% below account average efficiency, 96% above average acquisition cost. It generated revenue, but at a cost structure that requires scrutiny before any reactivation.</div>
+      </div>
+    </details>
+
+    <div class="what-wed-do">
+      <div class="wwd-label">What we'd do</div>
+      <p><strong>Immediately:</strong> Retire the legacy "Purchase" conversion action (set to secondary or remove primary flag). Implement UTM tracking templates on all campaigns. Configure PMax asset group exclusions to eliminate non-bagel product spend.</p>
+      <p><strong>Week 2:</strong> Reactivate the Manual Shopping campaign with a real budget — it was at 7.58x and budget-limited. This is the highest-confidence lever in the account. Improve PMax asset groups (more creative variety, stronger audience signal lists) to address the 77.4% Ad Rank loss.</p>
+      <p><strong>Month 2:</strong> Evaluate Brand Conquesting on an isolated budget with strict CAC targets. Do not run at $15K/month without understanding the incrementality of competitor-term clicks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ -->
+<!-- CH03 — THE STORE               -->
+<!-- ═══════════════════════════════ -->
+<section id="ch03">
+  <div class="section-inner">
+    <div class="ch-num"><span>03</span> — The Store</div>
+    <h2>AOV is climbing. Repeat rate isn't. The ceiling isn't acquisition — it's lifecycle.</h2>
+    <p class="implication">The storefront has produced $1.68 million in net sales across 13,528 orders between January 2025 and April 2026. Average order value rose 25% over the period — from $98.55 to $123.20. That's a real signal of healthy basket growth. But repeat purchase rate sits at 19.7%, well below the 25–30% benchmark for ecommerce brands of this size. And Q1 2026 revenue is running meaningfully below the Q4 2025 peak without a corresponding drop in acquisition effort. The engine isn't broken — the lifecycle layer downstream of first purchase is underdeveloped.</p>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">$1.68M</div>
+        <div class="stat-label">Net sales (Jan '25 – Apr '26)</div>
+        <div class="stat-bench">13,528 orders · 8,748 customers</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-num">+25%</div>
+        <div class="stat-label">AOV lift over period</div>
+        <div class="stat-bench">$98 → $123 average order value</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-num">19.7%</div>
+        <div class="stat-label">Repeat purchase rate</div>
+        <div class="stat-bench">Benchmark: 25–30% for healthy DTC</div>
+      </div>
+      <div class="chart-area" style="flex:2; min-width:260px;">
+        <div class="chart-label">Monthly net sales — 2025–2026</div>
+        <div class="bar-row">
+          <div class="bar-name">Dec 2025</div>
+          <div class="bar-track"><div class="bar-fill green" style="width:100%;"></div></div>
+          <div class="bar-val green">$213.9K</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name">Oct 2025</div>
+          <div class="bar-track"><div class="bar-fill" style="width:69%;"></div></div>
+          <div class="bar-val">$147.1K</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name">Jan 2026</div>
+          <div class="bar-track"><div class="bar-fill" style="width:59%;"></div></div>
+          <div class="bar-val">$125.9K</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name">Mar 2026</div>
+          <div class="bar-track"><div class="bar-fill amber" style="width:40%;"></div></div>
+          <div class="bar-val amber">$85.3K</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-name">Feb 2026</div>
+          <div class="bar-track"><div class="bar-fill red" style="width:37%;"></div></div>
+          <div class="bar-val red">$78.7K</div>
+        </div>
+        <div class="chart-note">Post-holiday revenue is softening in 2026 without a comparable drop in acquisition. Dec–Mar saw a $128K revenue decline while order volumes stayed active — this is the lifecycle gap showing up as a number.</div>
+      </div>
+    </div>
+
+    <h3>Gateway SKU — the product that builds the customer base</h3>
+    <p class="body">Shopify's first-purchase cohort data reveals which SKU is doing the most acquisition work and which builds the most valuable customers downstream.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th>New Customers</th>
+          <th>Mean LTV</th>
+          <th>Repeat Rate</th>
+          <th>Avg Days to 2nd Purchase</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Better Brand Classic — 1 Bag</strong></td>
+          <td style="font-weight:700; color:var(--green);">734</td>
+          <td>$290</td>
+          <td style="color:var(--green); font-weight:700;">45.1%</td>
+          <td>67 days</td>
+          <td><span class="tag accent">Gateway SKU</span></td>
+        </tr>
+        <tr>
+          <td>Better Brand Everything — 1 Bag</td>
+          <td>561</td>
+          <td>$261</td>
+          <td>42.1%</td>
+          <td>67 days</td>
+          <td><span class="tag green">Scale SKU</span></td>
+        </tr>
+        <tr>
+          <td>Better Brand Cinnamon — 1 Bag</td>
+          <td>351</td>
+          <td>$290</td>
+          <td>41.0%</td>
+          <td>69 days</td>
+          <td><span class="tag green">Scale SKU</span></td>
+        </tr>
+        <tr>
+          <td>Better Brand Cinnamon — 8 Bags</td>
+          <td>22</td>
+          <td>$594</td>
+          <td style="font-weight:700; color:var(--green);">68.2%</td>
+          <td>80 days</td>
+          <td><span class="tag amber">Loyalty SKU</span></td>
+        </tr>
+        <tr>
+          <td>Fit Bagel Everything — 1 Bag</td>
+          <td>256</td>
+          <td>$67</td>
+          <td style="color:var(--red);">12.9%</td>
+          <td>30 days</td>
+          <td><span class="tag gray">Low retention</span></td>
+        </tr>
+        <tr>
+          <td>Fit Bagel Plain — 1 Bag</td>
+          <td>215</td>
+          <td>$53</td>
+          <td style="color:var(--red);">10.7%</td>
+          <td>24 days</td>
+          <td><span class="tag gray">Low retention</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <details class="expand" style="margin-top:16px;">
+      <summary>Subscription window — 46% of Classic buyers are already repeating on a 67-day cycle</summary>
+      <div class="expand-body">
+        <p class="body">Better Brand Classic 1-bag buyers show a 45.1% repeat rate with an average 67-day gap between first and second purchase. That's a natural replenishment pattern — consistent enough to anchor a subscription offer.</p>
+        <div class="divider"></div>
+        <table>
+          <thead><tr><th>SKU</th><th>Repeat Rate</th><th>Avg Days Between Purchases</th><th>Suggested Subscription Interval</th></tr></thead>
+          <tbody>
+            <tr><td>Better Brand Classic — 1 Bag</td><td style="color:var(--green); font-weight:700;">45.1%</td><td>67 days</td><td><span class="tag accent">~62 days</span></td></tr>
+            <tr><td>Better Brand Everything — 1 Bag</td><td style="color:var(--green);">42.1%</td><td>67 days</td><td><span class="tag accent">~62 days</span></td></tr>
+            <tr><td>Better Brand Cinnamon — 1 Bag</td><td>41.0%</td><td>69 days</td><td><span class="tag accent">~63 days</span></td></tr>
+            <tr><td>Better Brand Cinnamon — 8 Bags</td><td style="font-weight:700; color:var(--green);">68.2%</td><td>80 days</td><td><span class="tag accent">~73 days</span></td></tr>
+          </tbody>
+        </table>
+        <div class="callout blue">Stay Ai subscription currently accounts for just 3% of total revenue ($50,447 / $1.68M). These replenishment cycles suggest the natural reorder window already exists in customer behavior. The infrastructure to capture it with subscription just hasn't been deployed at scale.
+        </div>
+      </div>
+    </details>
+
+    <div class="what-wed-do">
+      <div class="wwd-label">What we'd do</div>
+      <p><strong>Lead with Better Brand Classic in paid creative.</strong> It drives 30.7% of new bagel customers at $290 LTV and 45.1% repeat rate. Paid acquisition pointed at this SKU acquires the highest-value customer segment.</p>
+      <p><strong>Build product-specific post-purchase flows.</strong> Classic buyers should receive a replenishment reminder at day 62. Cinnamon buyers at day 63. Everything buyers at day 62. Generic email timing ignores the purchase cycle data you already have.</p>
+      <p><strong>Push subscription on the top three SKUs.</strong> The Cinnamon 8-bag at 68.2% repeat is a loyalty signal. Make subscription the default checkout option for multi-bag orders — not a hidden upsell.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ -->
+<!-- CH04 — EMAIL                   -->
+<!-- ═══════════════════════════════ -->
+<section id="ch04">
+  <div class="section-inner">
+    <div class="ch-num"><span>04</span> — The Retention Layer</div>
+    <h2>A working email program with structural gaps. The foundation is solid — the personalization layer is missing.</h2>
+    <p class="implication">The email program (Omnisend) generated $436,251 in attributed revenue over 16 months, with automations accounting for 61% of that and campaigns 39% — a healthy split that indicates the automated engine is doing its job. Open rates are below benchmark, but the account already proved the fix: in 2026 the team shifted from full-list blasts to engaged-segment targeting and open rates doubled overnight. The structural opportunity isn't philosophy — it's execution. Several high-value automation flows are disabled, the VIP segment is dramatically under-mailed, and $33,213 of historical revenue sits in flows that have been turned off.</p>
+
+    <div class="stats-row">
+      <div class="stat-card green">
+        <div class="stat-num">$436K</div>
+        <div class="stat-label">Total email revenue (16 months)</div>
+        <div class="stat-bench">61% automations / 39% campaigns</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-num">15.2%</div>
+        <div class="stat-label">Avg campaign open rate</div>
+        <div class="stat-bench">Benchmark: 26% — below</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-num">$33K</div>
+        <div class="stat-label">Revenue in disabled flows</div>
+        <div class="stat-bench">Historical — not currently earning</div>
+      </div>
+      <div class="stat-card accent">
+        <div class="stat-num">2×</div>
+        <div class="stat-label">Open rate improvement</div>
+        <div class="stat-bench">Segmented sends vs. full list (2026)</div>
+      </div>
+    </div>
+
+    <h3>Email flow health map</h3>
+    <div class="flow-grid">
+      <div class="flow-row">
+        <div class="flow-status">✓</div>
+        <div class="flow-name">Welcome Series</div>
+        <div class="flow-rev">$92,743</div>
+        <div class="flow-note">$2.12/msg — top performer</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-status">✓</div>
+        <div class="flow-name">Checkout Abandonment</div>
+        <div class="flow-rev">$37,073</div>
+        <div class="flow-note">Enabled</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-status">✓</div>
+        <div class="flow-name">Post-Purchase Flow</div>
+        <div class="flow-rev">$41,624</div>
+        <div class="flow-note">Enabled</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-status">✓</div>
+        <div class="flow-name">Replenishment Reminder</div>
+        <div class="flow-rev">$27,714</div>
+        <div class="flow-note">$3.93/msg — scale this</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-status">✓</div>
+        <div class="flow-name">Browse Abandonment</div>
+        <div class="flow-rev">$14,830</div>
+        <div class="flow-note">Enabled</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-status">✓</div>
+        <div class="flow-name">Win-Back Flow</div>
+        <div class="flow-rev">$14,111</div>
+        <div class="flow-note">Enabled</div>
+      </div>
+      <div class="flow-row warn">
+        <div class="flow-status">⚠</div>
+        <div class="flow-name">Cart Abandonment (3 versions, 2 disabled)</div>
+        <div class="flow-rev">$12,421</div>
+        <div class="flow-note">Split across old + new versions</div>
+      </div>
+      <div class="flow-row missing">
+        <div class="flow-status">✗</div>
+        <div class="flow-name">Sunset / Re-engagement Flow</div>
+        <div class="flow-rev">—</div>
+        <div class="flow-note">Missing — deliverability risk</div>
+      </div>
+      <div class="flow-row missing">
+        <div class="flow-status">✗</div>
+        <div class="flow-name">VIP Flow (2+ purchases)</div>
+        <div class="flow-rev">—</div>
+        <div class="flow-note">Missing — highest-LTV segment</div>
+      </div>
+      <div class="flow-row missing">
+        <div class="flow-status">✗</div>
+        <div class="flow-name">Birthday / Anniversary Flow</div>
+        <div class="flow-rev">—</div>
+        <div class="flow-note">Missing — low effort, high open rate</div>
+      </div>
+    </div>
+
+    <details class="expand" style="margin-top:16px;">
+      <summary>The segmentation proof point — the account already ran this experiment</summary>
+      <div class="expand-body">
+        <p class="body">In 2025, 79 of 124 campaigns (64%) were sent to the full subscriber list. Open rates averaged 12–15%. In 2026, the team shifted to engaged-subscriber segments. Open rates jumped to 35–39%.</p>
+        <div class="divider"></div>
+        <div class="chart-area" style="max-width: 480px;">
+          <div class="chart-label">Open rate by send strategy</div>
+          <div class="bar-row">
+            <div class="bar-name">Engaged segments (2026)</div>
+            <div class="bar-track"><div class="bar-fill green" style="width:75%;"></div></div>
+            <div class="bar-val green">35–39%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-name">Full list (2025)</div>
+            <div class="bar-track"><div class="bar-fill red" style="width:29%;"></div></div>
+            <div class="bar-val red">12–15%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-name">Industry benchmark</div>
+            <div class="bar-track"><div class="bar-fill amber" style="width:50%;"></div></div>
+            <div class="bar-val amber">26%</div>
+          </div>
+        </div>
+        <div class="callout green">This isn't a hypothesis. The account proved it. Segmented sends produce 2x the open rate of full-list blasts — and the 2026 shift shows the team knows this. The next step is making segmented sending the default at consistent 2–3x/week cadence rather than the exception.</div>
+      </div>
+    </details>
+
+    <details class="expand">
+      <summary>The VIP gap — the best segment in the account is receiving the fewest emails</summary>
+      <div class="expand-body">
+        <p class="body">The "VIP list — 2+ purchases" segment has the highest engagement metrics in the account: 43.7% open rate and 0.91% order rate. For context, the broad Active & Engaged segment opens at 12.8% and orders at 0.07%.</p>
+        <div class="divider"></div>
+        <table>
+          <thead><tr><th>Segment</th><th>Sends</th><th>Open Rate</th><th>Order Rate</th><th>Revenue</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>VIP (2+ purchases)</strong></td>
+              <td style="color:var(--red);">1,640</td>
+              <td style="font-weight:700; color:var(--green);">43.7%</td>
+              <td style="font-weight:700; color:var(--green);">0.91%</td>
+              <td>$2,575</td>
+            </tr>
+            <tr>
+              <td>Gluten-Free Buyers</td>
+              <td>27,492</td>
+              <td style="color:var(--green);">27.7%</td>
+              <td>0.23%</td>
+              <td>$8,534</td>
+            </tr>
+            <tr>
+              <td>Potential Subscription Customers</td>
+              <td>547</td>
+              <td style="color:var(--green);">33.6%</td>
+              <td style="color:var(--green);">1.28%</td>
+              <td>$934</td>
+            </tr>
+            <tr>
+              <td>Active & Engaged (broad)</td>
+              <td>293,578</td>
+              <td>12.8%</td>
+              <td>0.07%</td>
+              <td>$40,327</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout">The VIP segment received 1,640 sends total across the full period — less than 1% of the volume sent to the broad Active & Engaged list. At VIP order rates, an additional 10,000 sends to this segment would yield approximately 91 orders and ~$11,200 in revenue assuming $124 AOV. The revenue per send is 13× higher than the broad list.</div>
+      </div>
+    </details>
+
+    <div class="what-wed-do">
+      <div class="wwd-label">What we'd do</div>
+      <p><strong>Consolidate cart abandonment flows</strong> into a single optimized sequence. Three versions running (two disabled) means inconsistent customer experience and split reporting. One flow, one owner.</p>
+      <p><strong>Build the missing flows:</strong> Sunset/re-engagement (60–90 day inactivity trigger) protects deliverability before it becomes a problem. VIP flow with exclusive early access or loyalty rewards activates the highest-converting segment in the account. Birthday flow is low effort with a 40%+ open rate pattern.</p>
+      <p><strong>Expand product-preference segments:</strong> The Gluten-Free segment already converts at 2× the broad list. Build equivalents for protein-focused buyers, multi-bag buyers, and subscription customers. Route campaigns by segment, not by whatever the send date is.</p>
+      <p><strong>Maintain 2–3 segmented sends per week.</strong> The 2026 shift to engaged segments already proved the model. The cadence dropped to 1 send/month in Mar/Apr 2026. Consistent cadence at the right segment depth captures the open rate gains at volume.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ -->
+<!-- CH05 — STRATEGY                -->
+<!-- ═══════════════════════════════ -->
+<section id="ch05">
+  <div class="section-inner">
+    <div class="ch-num"><span>05</span> — The Strategy</div>
+    <h2>One position. Two audiences. Seven words.</h2>
+    <p class="implication">Every competitor in this category has chosen a side in the nutrition vs. taste tradeoff. Hero chose taste and accepted 6g of protein. Thomas' chose protein density and accepted commodity retail positioning. ROYO chose aggressive advertising and accepted poor product quality. No brand has resolved the tension. The strategy is to be the first brand that credibly owns both simultaneously — and to build the awareness that gets there before anyone else does.</p>
+
+    <div class="callout blue" style="margin-bottom:24px;">
+      <strong>The positioning statement:</strong> "26g protein. Tastes like a real bagel." Seven words. The number establishes category leadership. The taste claim breaks the sacrifice narrative. Both are verifiable.
+    </div>
+
+    <h3>Primary segments — two entry points, one product truth</h3>
+    <div class="segments">
+      <div class="segment-card">
+        <div class="segment-priority">Primary Segment 1 · Phase 1</div>
+        <div class="segment-name">Bread Restoration Seekers</div>
+        <div class="segment-desc">Consumers who cut bread from their diet and miss it. They don't want to track macros — they want permission to eat breakfast again without guilt or compromise. This is the largest addressable pool in the category, with the lowest sophistication and the strongest emotional resonance.</div>
+        <div class="segment-hook">Creative hook: <em>"Bread is back. 26g of protein, and it actually tastes right."</em></div>
+      </div>
+      <div class="segment-card">
+        <div class="segment-priority">Primary Segment 2 · Phase 1</div>
+        <div class="segment-name">Macro Tracking Performance Eaters</div>
+        <div class="segment-desc">Fitness-oriented consumers who log everything in MyFitnessPal or Cronometer. Protein is a social currency — shareable macro wins, identifiable community. They evaluate products numerically. At 26g, Fit Bagel wins every side-by-side comparison in the category: 4.3× Hero, 1.24× Thomas'.</div>
+        <div class="segment-hook">Creative hook: <em>"26g protein vs. 21g (Thomas') vs. 6g (Hero). Same breakfast, different macros."</em></div>
+      </div>
+    </div>
+
+    <h3>Proof hierarchy — how each claim gets substantiated</h3>
+    <div class="proof-stack">
+      <div class="proof-row">
+        <div class="proof-level">Level 1</div>
+        <div class="proof-content">
+          <div class="proof-type">Visual proof</div>
+          <div class="proof-desc">Product photography and video showing full size, texture, tear, toast. Targets unaware and problem-aware buyers who need to see it before they believe it.</div>
+        </div>
+      </div>
+      <div class="proof-row">
+        <div class="proof-level">Level 2</div>
+        <div class="proof-content">
+          <div class="proof-type">Numerical proof</div>
+          <div class="proof-desc">26g protein per bagel. MFP barcode scan confirmation. Direct macro comparison vs. Hero and Thomas'. Targets solution-aware buyers doing research.</div>
+        </div>
+      </div>
+      <div class="proof-row">
+        <div class="proof-level">Level 3</div>
+        <div class="proof-content">
+          <div class="proof-type">Social proof</div>
+          <div class="proof-desc">Influencer taste tests, customer reaction videos, community endorsements in fitness and macro forums. Targets product-aware buyers who've seen the brand but haven't converted.</div>
+        </div>
+      </div>
+      <div class="proof-row">
+        <div class="proof-level">Level 4</div>
+        <div class="proof-content">
+          <div class="proof-type">Operational proof</div>
+          <div class="proof-desc">Order tracking, delivery timeline, multi-warehouse 3PL visibility. Proof that the DTC experience works — directly addresses the "ROYO alternative" buyer who's been burned before.</div>
+        </div>
+      </div>
+    </div>
+
+    <details class="expand" style="margin-top:20px;">
+      <summary>Switching strategies — how to take customers from each competitor</summary>
+      <div class="expand-body">
+        <table>
+          <thead><tr><th>From</th><th>Their failure mode</th><th>Your entry point</th><th>Message</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>ROYO</strong></td>
+              <td>Fulfillment failures + worst product reviews in category</td>
+              <td>Both taste and delivery</td>
+              <td>"Arrives on time. Tastes like breakfast."</td>
+            </tr>
+            <tr>
+              <td><strong>Hero</strong></td>
+              <td>6g protein ceiling — taste win, macro failure</td>
+              <td>Protein density without taste sacrifice</td>
+              <td>"Same great taste, 4× the protein."</td>
+            </tr>
+            <tr>
+              <td><strong>Thomas' (Bimbo)</strong></td>
+              <td>Commodity retail — no DTC, no community, no brand</td>
+              <td>Brand connection + slight protein lead</td>
+              <td>"5 more grams of protein, plus a brand that actually cares about bagels."</td>
+            </tr>
+            <tr>
+              <td><strong>Re-enterers</strong></td>
+              <td>They stopped eating bread, not a competitor's customer</td>
+              <td>Permission narrative</td>
+              <td>"Bread is back. 26g of protein, and it actually tastes right."</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ -->
+<!-- CH06 — THE PLAN                -->
+<!-- ═══════════════════════════════ -->
+<section id="ch06">
+  <div class="section-inner">
+    <div class="ch-num"><span>06</span> — The Plan</div>
+    <h2>Three phases. Clear hold conditions. A first-90-days list that starts this week.</h2>
+    <p class="implication">The audit gives us a starting position that's better than it looks: a Google Ads account producing 5.15x ROAS with fixable structural throttles, a Shopify store with real AOV momentum and identified lifecycle gaps, and an email program that already proved segmentation doubles performance. The plan is to remove the structural constraints in the first 30 days, activate the lifecycle and retention levers in the next 60, and begin deliberate scaling once the foundation data is reliable.</p>
+
+    <div class="roadmap">
+      <div class="roadmap-col">
+        <div class="roadmap-header">
+          <div class="roadmap-phase">Phase 1</div>
+          <div class="roadmap-theme">Foundation</div>
+          <div class="roadmap-timeline">Months 1–3</div>
+        </div>
+        <div class="roadmap-items">
+          <div class="roadmap-item">
+            <div class="roadmap-dot red"></div>
+            <div class="roadmap-item-text">Fix Google Ads conversion signal (retire legacy Purchase action + UTM templates)</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot red"></div>
+            <div class="roadmap-item-text">Configure PMax product feed exclusions (stop Portillo's spend)</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot green"></div>
+            <div class="roadmap-item-text">Reactivate Manual Shopping with real budget (7.58x was budget-limited)</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div class="roadmap-item-text">Launch Meta visual-first prospecting (Bread Restoration + Macro Tracker angles)</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div class="roadmap-item-text">Seed 20–30 fitness micro-influencers with free product</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot amber"></div>
+            <div class="roadmap-item-text">Consolidate cart flows + build Sunset and VIP email automations</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div class="roadmap-item-text">Deploy product-specific replenishment timings (Classic: Day 62, Cinnamon: Day 63)</div>
+          </div>
+        </div>
+        <div class="roadmap-footer">
+          <div class="roadmap-condition"><strong>Hold condition:</strong> Brand search volume &gt; 0 for 2 consecutive months AND reviews ≥ 4.2 AND blended CPA &lt; $35</div>
+          <div class="roadmap-condition" style="margin-top:5px;"><span class="kill">Kill:</span> If blended CPA &gt; $50 for 6 consecutive weeks with no downward trend</div>
+        </div>
+      </div>
+
+      <div class="roadmap-col">
+        <div class="roadmap-header">
+          <div class="roadmap-phase">Phase 2</div>
+          <div class="roadmap-theme">Scale</div>
+          <div class="roadmap-timeline">Months 4–6</div>
+        </div>
+        <div class="roadmap-items">
+          <div class="roadmap-item">
+            <div class="roadmap-dot green"></div>
+            <div class="roadmap-item-text">Scale Meta + Google spend based on Phase 1 validated CPA data</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div class="roadmap-item-text">Launch TikTok Shop + Amazon listings with A+ content</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div class="roadmap-item-text">Launch referral program — identity reinforcement within 48 hrs of first delivery</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div class="roadmap-item-text">Push subscription offers on Classic, Everything, Cinnamon SKUs</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot amber"></div>
+            <div class="roadmap-item-text">Outreach to Lifetime Fitness, Equinox, 10 specialty retailers</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div class="roadmap-item-text">Begin CGM data collection for Blood Sugar segment (Phase 3 asset)</div>
+          </div>
+        </div>
+        <div class="roadmap-footer">
+          <div class="roadmap-condition"><strong>Hold condition:</strong> 60-day repeat rate &gt; 20% AND MRR &gt; $80K</div>
+          <div class="roadmap-condition" style="margin-top:5px;"><span class="kill">Kill:</span> If 60-day repeat rate &lt; 10% after 200+ first orders — investigate product quality before scaling acquisition</div>
+        </div>
+      </div>
+
+      <div class="roadmap-col">
+        <div class="roadmap-header">
+          <div class="roadmap-phase">Phase 3</div>
+          <div class="roadmap-theme">Expand</div>
+          <div class="roadmap-timeline">Months 7–12</div>
+        </div>
+        <div class="roadmap-items">
+          <div class="roadmap-item">
+            <div class="roadmap-dot green"></div>
+            <div class="roadmap-item-text">Scale specialty retail from 10 to 25–50 locations</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div class="roadmap-item-text">Launch GLP-1 Transition Cohort campaigns (emerging high-protein prescriber demand)</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div class="roadmap-item-text">Expand product line — new flavors based on Phase 1–2 customer data</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot amber"></div>
+            <div class="roadmap-item-text">Explore mass retail partnerships if unit economics support it</div>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div class="roadmap-item-text">Begin brand community infrastructure (protein trackers, bagel loyalists)</div>
+          </div>
+        </div>
+        <div class="roadmap-footer">
+          <div class="roadmap-condition"><strong>Milestone:</strong> Monthly revenue &gt; $200K DTC with &gt;25% repeat rate before retail expansion</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>First 30/60/90 days — what happens in what order</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Week</th>
+          <th>Action</th>
+          <th>What it unlocks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Week 1–2</strong></td>
+          <td>Retire legacy conversion action. Implement UTM templates. Fix PMax feed exclusions.</td>
+          <td>Reliable attribution data. Stop the Portillo's spend leak.</td>
+        </tr>
+        <tr>
+          <td><strong>Week 2–3</strong></td>
+          <td>Reactivate Manual Shopping (Better Brands) with a real budget. Improve PMax asset group quality.</td>
+          <td>7.58x campaign back online. IS loss addresses at Ad Rank level.</td>
+        </tr>
+        <tr>
+          <td><strong>Week 3–4</strong></td>
+          <td>Consolidate cart abandonment flows. Build Sunset flow. Set up product-specific replenishment triggers.</td>
+          <td>$12K+ of disabled cart revenue back in play. Deliverability protected.</td>
+        </tr>
+        <tr>
+          <td><strong>Month 2</strong></td>
+          <td>Launch 3–5 Meta prospecting creatives (visual-first — product tear, texture, toast). Seed micro-influencers.</td>
+          <td>Brand awareness engine starts. First brand search volume baseline established.</td>
+        </tr>
+        <tr>
+          <td><strong>Month 2–3</strong></td>
+          <td>Build VIP and Birthday email flows. Expand dietary and protein-preference segments.</td>
+          <td>VIP segment's 0.91% order rate activated at volume. Segment revenue ladder built.</td>
+        </tr>
+        <tr>
+          <td><strong>Month 3</strong></td>
+          <td>Review Phase 1 hold conditions. If CPA &lt; $35 and reviews ≥ 4.2, proceed to scale.</td>
+          <td>Data-driven go/no-go for Phase 2 spend increase.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout blue" style="margin-top:20px;">
+      <strong>The window is real, and it closes.</strong> ROYO holds brand search through ad spend, not product loyalty. Hero's protein ceiling is structural — they'd need a different product to compete with 26g. Thomas' can't build a brand community from Bimbo's distribution infrastructure. The first brand in this category to combine high-protein credibility with a real DTC brand identity wins the customers who are discovering the category right now. Those are the highest-value customers — acquired before the category commoditizes.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Fit Bagel · Growth Audit · Prepared by <a href="https://yamumedia.com">Yamu</a> · April 2026</p>
+  <p>Confidential — prepared for pitch discussion</p>
+</footer>
+
+<script>
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Smooth scroll for nav links
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
